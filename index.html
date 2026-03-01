@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shaun Feldman &mdash; Quant &amp; Data Scientist</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Scroll Progress -->
+  <div id="progress-bar"></div>
+
+  <!-- Custom Cursor -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-logo">SF</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#skills" class="mobile-link">Skills</a>
+    <a href="#experience" class="mobile-link">Experience</a>
+    <a href="#projects" class="mobile-link">Projects</a>
+    <a href="#education" class="mobile-link">Education</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+  </div>
+
+  <!-- Hero -->
+  <section id="hero">
+    <canvas id="particle-canvas"></canvas>
+    <div class="hero-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+    <div class="hero-content">
+      <span class="hero-greeting">Hey there, I'm</span>
+      <h1 class="hero-name">Shaun<br /><span class="gradient-text">Feldman</span></h1>
+      <p class="hero-title"><span id="typewriter"></span><span class="type-cursor">|</span></p>
+      <p class="hero-sub">Applied Math &amp; Stats at UofT &mdash; building ML models, risk systems, and data pipelines at the intersection of finance and engineering.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-label">01 &mdash; About</div>
+      <h2 class="section-title">A little about <span class="gradient-text">me</span></h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I'm an Applied Mathematics &amp; Statistics student at the University of Toronto (CS Minor) with hands-on experience across quantitative finance, ML modeling, and software engineering. I've built everything from Monte Carlo scenario engines and HMM regime classifiers to ML pipelines processing 100M+ transactions.</p>
+          <p>I've interned at Capital One, RBC, Brookfield, and CIBC — working on portfolio analytics, risk modeling, and data infrastructure. I love turning complex financial and mathematical problems into clean, production-ready code.</p>
+          <div class="about-stats">
+            <div class="stat">
+              <span class="stat-num gradient-text" data-count="6" data-suffix="+">6+</span>
+              <span class="stat-label">Roles</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num gradient-text" data-count="3" data-suffix="">3</span>
+              <span class="stat-label">Projects</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num gradient-text" data-count="15" data-suffix="+">15+</span>
+              <span class="stat-label">Technologies</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-inner">
+            <div class="avatar-placeholder">SF</div>
+            <p class="about-card-name">Shaun Feldman</p>
+            <p class="about-card-role">Quant Analyst &amp; Data Scientist</p>
+            <div class="about-card-tags">
+              <span class="tag">Quant Finance</span>
+              <span class="tag">Machine Learning</span>
+              <span class="tag">Data Science</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="section section-alt">
+    <div class="container">
+      <div class="section-label">02 &mdash; Skills</div>
+      <h2 class="section-title">What I work <span class="gradient-text">with</span></h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3 class="skill-cat-title">Languages</h3>
+          <div class="skill-pills">
+            <span class="pill pill-yellow">Python</span>
+            <span class="pill pill-red">C++</span>
+            <span class="pill pill-red">Java</span>
+            <span class="pill pill-green">SQL</span>
+            <span class="pill pill-purple">JavaScript / TypeScript</span>
+            <span class="pill pill-blue">C#</span>
+            <span class="pill pill-cyan">R</span>
+            <span class="pill pill-orange">VBA</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3 class="skill-cat-title">Quant &amp; ML</h3>
+          <div class="skill-pills">
+            <span class="pill pill-purple">Hidden Markov Models</span>
+            <span class="pill pill-blue">Monte Carlo Simulation</span>
+            <span class="pill pill-yellow">Time Series Analysis</span>
+            <span class="pill pill-green">Backtesting</span>
+            <span class="pill pill-cyan">Scikit-learn</span>
+            <span class="pill pill-orange">TensorFlow</span>
+            <span class="pill pill-red">PyTorch</span>
+            <span class="pill pill-yellow">NumPy / Pandas</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3 class="skill-cat-title">Backend &amp; Cloud</h3>
+          <div class="skill-pills">
+            <span class="pill pill-green">FastAPI</span>
+            <span class="pill pill-blue">REST / OpenAPI</span>
+            <span class="pill pill-orange">AWS Lambda</span>
+            <span class="pill pill-yellow">API Gateway</span>
+            <span class="pill pill-cyan">DynamoDB / S3</span>
+            <span class="pill pill-purple">CloudWatch / IAM</span>
+            <span class="pill pill-red">SAM (IaC)</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3 class="skill-cat-title">DevOps &amp; Tools</h3>
+          <div class="skill-pills">
+            <span class="pill pill-blue">Docker</span>
+            <span class="pill pill-green">GitHub Actions (CI/CD)</span>
+            <span class="pill pill-yellow">pytest</span>
+            <span class="pill pill-purple">Bloomberg API</span>
+            <span class="pill pill-cyan">Tableau</span>
+            <span class="pill pill-orange">Excel / VBA</span>
+            <span class="pill pill-red">Git</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="section">
+    <div class="container">
+      <div class="section-label">03 &mdash; Experience</div>
+      <h2 class="section-title">Where I've <span class="gradient-text">worked</span></h2>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <div>
+                <h3 class="job-title">Data Science Intern</h3>
+                <p class="job-company">Capital One &mdash; Toronto, ON</p>
+              </div>
+              <span class="job-date">Summer 2026</span>
+            </div>
+            <ul class="job-bullets">
+              <li>Incoming data science internship focused on ML and analytics</li>
+            </ul>
+            <div class="job-tags">
+              <span class="tag">Python</span>
+              <span class="tag">Machine Learning</span>
+              <span class="tag">Data Science</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <div>
+                <h3 class="job-title">Quantitative Investment Analytics &amp; Data Analyst (CIO Office)</h3>
+                <p class="job-company">Royal Bank of Canada (RBC) &mdash; Toronto, ON</p>
+              </div>
+              <span class="job-date">Jan 2026 &mdash; Apr 2026</span>
+            </div>
+            <ul class="job-bullets">
+              <li>Engineered Python analytics integrating Bloomberg market data, internal holdings, benchmarks, and ALM outputs for multi-asset performance and risk reporting</li>
+              <li>Implemented historical + walk-forward backtests for strategic/tactical allocation; evaluated volatility, drawdown, Sharpe, tracking error, and tail-risk summaries</li>
+              <li>Built key rate duration (KRD) decomposition for liability portfolios and ran parallel/non-parallel curve shocks to quantify tenor-level interest rate risk for ALM decisions</li>
+              <li>Developed Monte Carlo scenario engine for portfolio paths; stress-tested robustness across simulated market regimes and reported downside distributions</li>
+              <li>Implemented Hidden Markov Model (HMM) regime classification to estimate state probabilities and condition risk/strategy diagnostics on regime signals</li>
+            </ul>
+            <div class="job-tags">
+              <span class="tag">Python</span>
+              <span class="tag">Bloomberg API</span>
+              <span class="tag">Monte Carlo</span>
+              <span class="tag">HMM</span>
+              <span class="tag">Backtesting</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <div>
+                <h3 class="job-title">Analyst &mdash; Investment Structuring &amp; Financial Modeling</h3>
+                <p class="job-company">Brookfield &mdash; New York, NY</p>
+              </div>
+              <span class="job-date">Jun 2025 &mdash; Aug 2025</span>
+            </div>
+            <ul class="job-bullets">
+              <li>Automated recurring analytics using Python/SQL and parameterized templates; standardized logic and improved reproducibility by 30%</li>
+              <li>Built forecasting models in Excel/VBA and delivered interactive Tableau dashboards for near-real-time portfolio insights</li>
+              <li>Analyzed asset-level cash flow performance across $80B+ AUM to support capital allocation and risk-adjusted return decisions</li>
+            </ul>
+            <div class="job-tags">
+              <span class="tag">Python</span>
+              <span class="tag">SQL</span>
+              <span class="tag">Excel / VBA</span>
+              <span class="tag">Tableau</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <div>
+                <h3 class="job-title">Quantitative Risk Analytics &amp; Modeling</h3>
+                <p class="job-company">Canadian Imperial Bank of Commerce (CIBC) &mdash; Toronto, ON</p>
+              </div>
+              <span class="job-date">Jan 2025 &mdash; Apr 2025</span>
+            </div>
+            <ul class="job-bullets">
+              <li>Tuned and monitored 10+ production models (linear regression, random forest) using automated AUROC/Gini/KS tracking</li>
+              <li>Implemented ML pipelines on 100M+ transactions; improved detection rates by 10% and reduced false positives by 15%</li>
+              <li>Built Python/SQL reporting pipelines and dashboards; reduced runtime by 33% and delivered 5+ real-time monitoring views</li>
+            </ul>
+            <div class="job-tags">
+              <span class="tag">Python</span>
+              <span class="tag">SQL</span>
+              <span class="tag">Random Forest</span>
+              <span class="tag">AUROC / KS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <div>
+                <h3 class="job-title">Software Engineer</h3>
+                <p class="job-company">UTMIST &mdash; Toronto, ON</p>
+              </div>
+              <span class="job-date">Sep 2024 &mdash; Dec 2024</span>
+            </div>
+            <ul class="job-bullets">
+              <li>Refactored 20+ functions across core modules; reduced debugging time 40% via type hints, unit tests, and pre-commit checks</li>
+              <li>Improved API response handling and failure paths to increase reliability and long-term maintainability</li>
+            </ul>
+            <div class="job-tags">
+              <span class="tag">Python</span>
+              <span class="tag">pytest</span>
+              <span class="tag">CI/CD</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <div>
+                <h3 class="job-title">Software Engineer</h3>
+                <p class="job-company">DataAnnotation &mdash; Toronto, ON</p>
+              </div>
+              <span class="job-date">May 2024 &mdash; Aug 2024</span>
+            </div>
+            <ul class="job-bullets">
+              <li>Audited 500+ Python/C++/SQL AI-generated solutions; identified logic bugs and inefficiencies and improved solution accuracy by 20%</li>
+              <li>Designed edge-case test suites and debugging feedback loops; improved robustness of automated solutions by 15%</li>
+            </ul>
+            <div class="job-tags">
+              <span class="tag">Python</span>
+              <span class="tag">C++</span>
+              <span class="tag">SQL</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="section section-alt">
+    <div class="container">
+      <div class="section-label">04 &mdash; Projects</div>
+      <h2 class="section-title">Things I've <span class="gradient-text">built</span></h2>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-image">
+            <div class="project-img-placeholder">
+              <span class="project-emoji">&#129302;</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/shaunfeldman" target="_blank" class="project-link">&#9632; Code</a>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">End-to-End ML Model Pipeline</h3>
+            <p class="project-desc">Built a seeded scikit-learn pipeline with stratified train-test splits for model training and evaluation on 4.2k records. Benchmarked 7 ML algorithms with automated metric reporting &mdash; top model: Logistic Regression with ROC-AUC = 0.80, Recall = 0.62.</p>
+            <div class="project-tech">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Scikit-Learn</span>
+              <span class="tech-tag">Pandas</span>
+              <span class="tech-tag">NumPy</span>
+              <span class="tech-tag">Matplotlib</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-image">
+            <div class="project-img-placeholder" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+              <span class="project-emoji">&#128203;</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/shaunfeldman" target="_blank" class="project-link">&#9632; Code</a>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">TinyNotes &mdash; REST API</h3>
+            <p class="project-desc">Notes API with REST endpoints and JSON Schema&ndash;style validation; implemented idempotent writes and token-bucket rate limiting. Added a metrics endpoint exposing p95 latency per route. Packaged with Docker and an AWS SAM template for API Gateway to Lambda deployment.</p>
+            <div class="project-tech">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">FastAPI</span>
+              <span class="tech-tag">OpenAPI</span>
+              <span class="tech-tag">pytest</span>
+              <span class="tech-tag">Docker</span>
+              <span class="tech-tag">AWS SAM</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-image">
+            <div class="project-img-placeholder" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+              <span class="project-emoji">&#128065;</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/shaunfeldman" target="_blank" class="project-link">&#9632; Code</a>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Facial Recognition ML Model</h3>
+            <p class="project-desc">Real-time face identification system leveraging OpenCV for video processing at 25&ndash;30 FPS and a pre-trained CNN for feature extraction. Added multithreading optimization for low-latency processing and an interactive overlay for live recognition feedback.</p>
+            <div class="project-tech">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">OpenCV</span>
+              <span class="tech-tag">DeepFace</span>
+              <span class="tech-tag">Multithreading</span>
+              <span class="tech-tag">NumPy</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education" class="section">
+    <div class="container">
+      <div class="section-label">05 &mdash; Education</div>
+      <h2 class="section-title">My <span class="gradient-text">background</span></h2>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-icon">&#127891;</div>
+          <div class="edu-body">
+            <h3 class="edu-degree">Honours B.Sc. &mdash; Applied Mathematics &amp; Statistics (Double Major), Computer Science Minor</h3>
+            <p class="edu-school">University of Toronto</p>
+            <p class="edu-date">Expected April 2027</p>
+            <p class="edu-details">Relevant coursework: Algorithms, Data Structures, Probability, Statistics, Linear Algebra, Calculus, Combinatorics, Software Design.</p>
+          </div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-icon">&#127941;</div>
+          <div class="edu-body">
+            <h3 class="edu-degree">MicroMasters in Statistics &amp; Data Science</h3>
+            <p class="edu-school">Massachusetts Institute of Technology (MITx)</p>
+            <p class="edu-date">In Progress</p>
+            <p class="edu-details">Graduate-level courses in Machine Learning with Python (supervised/unsupervised learning, optimization, model evaluation) and Probability (random variables, distributions, expectation, concentration bounds, stochastic modeling).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section section-alt">
+    <div class="container">
+      <div class="section-label">06 &mdash; Contact</div>
+      <h2 class="section-title">Let's <span class="gradient-text">connect</span></h2>
+      <p class="contact-sub">I'm always open to new opportunities, collaborations, or just a friendly chat. Feel free to reach out!</p>
+      <div class="contact-grid">
+        <div class="contact-links">
+          <a href="mailto:shaun.feldman@mail.utoronto.ca" class="contact-item">
+            <span class="contact-icon">&#9993;</span>
+            <div>
+              <p class="contact-label">Email</p>
+              <p class="contact-value">shaun.feldman@mail.utoronto.ca</p>
+            </div>
+          </a>
+          <a href="tel:6476221948" class="contact-item">
+            <span class="contact-icon">&#128222;</span>
+            <div>
+              <p class="contact-label">Phone</p>
+              <p class="contact-value">647-622-1948</p>
+            </div>
+          </a>
+          <a href="https://github.com/shaunfeldman" target="_blank" class="contact-item">
+            <span class="contact-icon">&#128279;</span>
+            <div>
+              <p class="contact-label">GitHub</p>
+              <p class="contact-value">github.com/shaunfeldman</p>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/shaun-feldman-533535279/" target="_blank" class="contact-item">
+            <span class="contact-icon">&#128101;</span>
+            <div>
+              <p class="contact-label">LinkedIn</p>
+              <p class="contact-value">linkedin.com/in/shaun-feldman</p>
+            </div>
+          </a>
+        </div>
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <input type="text" placeholder="Your Name" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Your Email" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <textarea placeholder="Your Message" class="form-input form-textarea" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Send Message &#8594;</button>
+          <p class="form-success" id="formSuccess">Thanks! I'll get back to you soon.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Designed &amp; built by <span class="gradient-text">Shaun Feldman</span></p>
+    <p class="footer-sub">2026 &mdash; All rights reserved</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
