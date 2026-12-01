@@ -40,7 +40,7 @@ nodeButtons.forEach((button,id)=>button.addEventListener('click',()=>{cluster.se
 byId('cluster-stop').addEventListener('click',()=>{const leader=cluster.leader();if(leader)cluster.setNode(leader.id,false);resumeCluster();});
 byId('cluster-partition').addEventListener('click',()=>{cluster.split();resumeCluster();});byId('cluster-restore').addEventListener('click',()=>{cluster.restore();resumeCluster();});byId('cluster-write').addEventListener('click',()=>{cluster.write();resumeCluster();});byId('cluster-pause').addEventListener('click',()=>{clusterPaused=!clusterPaused;lastTick=0;renderCluster();drawPackets();});renderCluster();
 
-let fieldWorker=null,generation=0,kind='moons',desired=true,ready=false,lastAction='',snapshot=null,paintClass=0;
+let fieldWorker=null,generation=0,kind='spirals',desired=true,ready=false,lastAction='',snapshot=null,paintClass=0;
 let cursor={x:0,y:0},keyboardCursor=false,drawing=false,lastPaint=0;
 const canvas=byId('neural-canvas'),ctx=canvas.getContext('2d'),buffer=document.createElement('canvas'),bufferCtx=buffer.getContext('2d'),patterns=[...document.querySelectorAll('[data-pattern]')];
 function activeField(){return inView&&selected==='data'&&!document.hidden;}
@@ -49,10 +49,10 @@ function initField(pattern){
  kind=pattern;generation++;ready=false;desired=true;lastAction='';snapshot=null;byId('field-train').disabled=true;byId('field-status').textContent='Preparing the model…';patterns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pattern===kind)));
  if(!fieldWorker){
   if(!('Worker'in window)){byId('field-status').textContent='This browser does not support model training workers.';return;}
-  fieldWorker=new Worker('model-worker.js?v=20261201-5');
+  fieldWorker=new Worker('model-worker.js?v=20261201-6');
   fieldWorker.onmessage=event=>{
    const m=event.data;if(m.type!=='snapshot'||m.generation!==generation)return;const wasReady=ready;ready=true;snapshot=m;snapshot.probabilities=new Float32Array(m.grid);if(m.completed)desired=false;
-   byId('field-train').disabled=false;byId('field-train').textContent=m.running?'Pause training':m.step?'Continue training':'Train model';byId('field-accuracy').textContent=(m.testAccuracy*100).toFixed(1)+'%';byId('field-loss').textContent=m.trainLoss.toFixed(3);byId('field-step').textContent=m.step.toLocaleString();byId('field-test-count').textContent=m.test.length+' held-out points · '+m.train.length+' training points';
+   byId('field-train').disabled=false;byId('field-train').textContent=m.running?'Pause training':m.step?'Continue training':'Train model';byId('field-accuracy').textContent=(m.testAccuracy*100).toFixed(1)+'%';byId('field-loss').textContent=m.trainLoss<.001?'<0.001':m.trainLoss.toFixed(3);byId('field-step').textContent=m.step.toLocaleString();byId('field-test-count').textContent=m.test.length+' held-out points · '+m.train.length+' training points';
    const status=m.completed?'Training paused after '+m.step.toLocaleString()+' updates. Continue or add a point.':m.running?'Learning in your browser…':m.step?'Training paused.':'Ready to train.';if(byId('field-status').textContent!==status)byId('field-status').textContent=status;
    drawField();drawLoss();if(!wasReady)syncField();
   };

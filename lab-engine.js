@@ -4,7 +4,7 @@
 function randomSource(seed){let state=seed>>>0;return()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return(state+.5)/4294967296;};}
 class ReplicatedLog{
  constructor(options={}){
-  this.config=Object.assign({latencyMin:260,latencyMax:520,heartbeat:500,electionMin:1900,electionMax:3200,autoEvery:2100},options);
+  this.config=Object.assign({latencyMin:180,latencyMax:360,heartbeat:500,electionMin:1900,electionMax:4800,autoEvery:2100},options);
   this.random=randomSource(options.seed||73);this.now=0;this.messages=[];this.events=[];this.sequence=0;this.requestSequence=0;this.partition=null;
   this.committed=new Map();this.latencies=[];this.nextAuto=this.config.autoEvery;
   this.nodes=Array.from({length:5},(_,id)=>({id,up:true,role:'follower',term:0,votedFor:null,log:[{term:0,clientId:null}],commit:0,next:[],match:[],votes:new Set(),deadline:0,heartbeatAt:0}));

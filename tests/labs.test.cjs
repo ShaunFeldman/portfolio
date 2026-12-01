@@ -21,3 +21,11 @@ test('balanced deterministic held-out splits; nonlinear patterns learn',()=>{
  for(const kind of ['moons','rings']){const data=makeDataset(kind),model=new NeuralField();assert.equal(data.train.length,160);assert.equal(data.test.length,80);assert.equal(data.train.filter(p=>p.label===1).length,80);assert.equal(data.test.filter(p=>p.label===1).length,40);assert.deepEqual(makeDataset(kind),data);const initial=model.metrics(data.test).loss;for(let i=0;i<600;i++)model.trainBatch(data.train);const m=model.metrics(data.test);assert.ok(m.loss<initial*.1);assert.ok(m.accuracy>=.95);}
 });
 test('the network learns a spiral decision boundary',()=>{const data=makeDataset('spirals'),model=new NeuralField();for(let i=0;i<4000;i++)model.trainBatch(data.train);assert.ok(model.metrics(data.test).accuracy>=.9);});
+test('the UI timing preset recovers from leader failure with delivery jitter',()=>{
+ for(let seed=1;seed<=20;seed++){
+  const s=new ReplicatedLog({seed});for(let i=0;i<110;i++)s.tick([96,112,104][i%3]);
+  assert.ok(s.leader());s.setNode(s.leader().id,false);const start=s.now;
+  for(let i=0;i<150&&!s.leader();i++){s.tick([96,112,104][i%3]);s.assertSafety();}
+  assert.ok(s.leader());assert.ok(s.now-start<10000);
+ }
+});

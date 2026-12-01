@@ -1,5 +1,5 @@
 'use strict';
-importScripts('lab-engine.js?v=20261201-5');
+importScripts('lab-engine.js?v=20261201-6');
 let generation=0,model=null,data=null,running=false,timer=null,history=[],limit=5000,lastPlot=-1;
 function snapshot(){
  if(!model)return;
