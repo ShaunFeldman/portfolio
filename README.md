@@ -1,27 +1,25 @@
 # Shaun Feldman · Portfolio
 
-A responsive, dependency-free portfolio for software engineering, quantitative finance, and data/ML roles. Hosted on GitHub Pages.
+A concise portfolio for software, quantitative finance, and data/ML audiences. Hosted on GitHub Pages, with no build step or dependencies.
 
 ## Preview
 
-Run `python3 -m http.server 4173` from this directory and open `http://localhost:4173`. There is no install or build step.
+Run `python3 -m http.server 4173` in this directory and open `http://localhost:4173`.
 
-## Content
+## Structure
 
-Career content is grounded in FeldmanShaun_Resume(20261201-203742).pdf, supplied December 1, 2026. Older UTMIST and DataAnnotation roles are retained from the previous portfolio. Project descriptions are checked against their GitHub source. There is no MIT/MITx education claim.
+A short introduction, four experience summaries with expandable technical details, three selected projects, three visual demos, brief education information, and direct contact links. Project illustrations are conceptual. Career claims come from the supplied December 1, 2026 résumé and previously checked repositories. Functional role summaries expand to show the fuller role titles.
 
-The homepage gives equal prominence to software, quantitative finance, and data/ML. Project filters support overlapping areas. Experience highlights open the relevant native disclosure. Project artwork is conceptual, not a benchmark or result chart.
+## Demos
 
-## Interactive playground
+- **Software — pathfinder:** an editable 8×6 grid. Breadth-first search finds the shortest orthogonal route from S to E. The grid supports arrow-key navigation and Space to toggle walls. Start and end cannot become walls. Route length counts moves, not cells.
+- **Quant — simulation:** 24 deterministic geometric Brownian motion paths start at 100. Volatility varies from 0% to 60%; expected drift is zero over a one-year horizon with 60 steps. Seed 42 fixes the shocks. Sample percentiles use linear interpolation. Chart axes expand when needed. Synthetic illustration, not a market forecast.
+- **Data — outlier effect:** ordinary least squares fits a line to ten fixed synthetic points. A toggle adds or removes one outlier. The stated slope change is calculated from the two fits. No actual personal or financial data is used.
 
-- **Quant:** 24 seeded geometric Brownian motion paths, starting at 100, with zero expected drift, a one-year horizon, and 60 time steps. Annualized volatility is adjustable. Final-value sample percentiles use linear interpolation. The pseudo-random seed stays fixed at 42 so changing volatility compares the same shocks. These are synthetic paths, not investment forecasts; chart axes are labeled and expand when needed.
-- **Data & ML:** 100 fixed synthetic labeled cases with illustrative scores. The threshold changes the confusion matrix, precision, and recall. There are 35 positive and 65 negative labels. Undefined precision displays N/A. This does not train a model or use personal data.
-- **Software:** local JSON fixtures illustrate response-contract differences. Object key order is ignored; field presence, types, array order, and values are compared. No proprietary AWS code or traffic is included.
+## Accessibility
 
-## Accessibility and delivery
+Semantic headings, keyboard-operated tabs, native disclosures, one tab stop for the pathfinding grid, chart descriptions, live results, reduced-motion support, and readable content without JavaScript. Contact is a mailto link and clipboard action, with no simulated form submission.
 
-Includes keyboard-operated experiment tabs, live summaries for controls, native range inputs and experience disclosures, semantic chart descriptions, reduced-motion support, and a no-JavaScript reading experience. Contact is a direct email link and clipboard control. No backend or contact form submission is claimed.
-
-Existing `#projects`, `#skills`, and `#education` anchors remain supported. Update the CSS/JavaScript query version in index.html whenever changing deployed assets.
+The existing `#projects`, `#skills`, and `#education` anchors remain supported. Version asset URLs in index.html when CSS or JavaScript changes.
 
 Syntax check: `node --check script.js`.

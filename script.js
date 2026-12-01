@@ -1,170 +1,117 @@
 'use strict';
-
 document.documentElement.classList.add('js-enabled');
-
-// Local fixtures demonstrate response-contract differences, never production data.
-const fixtures = Object.freeze({
-  write: {
-    request: { operation: 'write', value: 42 },
-    reference: { ok: true, value: 42 },
-    candidate: { ok: true, value: 42 },
-    explanation: 'Both responses have the same fields, types, and values.'
-  },
-  null: {
-    request: { operation: 'read', field: 'nickname' },
-    reference: { nickname: null },
-    candidate: {},
-    explanation: 'An explicit null is different from an absent field. Clients can depend on that distinction.'
-  },
-  number: {
-    request: { operation: 'read', field: 'count' },
-    reference: { count: 42 },
-    candidate: { count: '42' },
-    explanation: 'The value looks similar, but one response returns a number and the other returns a string.'
-  },
-  rounding: {
-    request: { operation: 'add', values: [0.1, 0.2] },
-    reference: { total: 0.3 },
-    candidate: { total: 0.1 + 0.2 },
-    explanation: 'Binary floating-point arithmetic produces 0.30000000000000004. A strict response comparison catches it.'
-  }
-});
-
-// JSON object key order is irrelevant; array order, types, missing keys, and values matter.
-function sameJson(left, right) {
-  if (left === right) return true;
-  if (left === null || right === null || typeof left !== 'object' || typeof right !== 'object') return false;
-  if (Array.isArray(left) !== Array.isArray(right)) return false;
-  const leftKeys = Object.keys(left);
-  const rightKeys = Object.keys(right);
-  return leftKeys.length === rightKeys.length && leftKeys.every(key => Object.prototype.hasOwnProperty.call(right, key) && sameJson(left[key], right[key]));
-}
-
-const caseSelect = document.getElementById('test-case');
-const result = document.getElementById('comparison-result');
-const resultTitle = document.getElementById('result-title');
-const resultDescription = document.getElementById('result-description');
-const resultSymbol = result.querySelector('.result-symbol');
-const runButton = document.getElementById('replay-button');
-let replayTimer;
-
-function showFixture() {
-  clearTimeout(replayTimer);
-  runButton.disabled = false;
-  runButton.textContent = 'Run comparison';
-  const fixture = fixtures[caseSelect.value];
-  document.getElementById('request-output').textContent = JSON.stringify(fixture.request);
-  document.getElementById('reference-output').textContent = JSON.stringify(fixture.reference, null, 2);
-  document.getElementById('candidate-output').textContent = JSON.stringify(fixture.candidate, null, 2);
-  result.className = 'comparison-result';
-  resultSymbol.textContent = '◎';
-  resultTitle.textContent = 'Ready when you are.';
-  resultDescription.textContent = 'Run the comparison to check these responses.';
-}
-caseSelect.addEventListener('change', showFixture);
-document.getElementById('replay-form').addEventListener('submit', event => {
-  event.preventDefault();
-  clearTimeout(replayTimer);
-  runButton.disabled = true;
-  runButton.textContent = 'Comparing…';
-  result.className = 'comparison-result';
-  resultSymbol.textContent = '◎';
-  resultTitle.textContent = 'Checking the response contract…';
-  resultDescription.textContent = 'Comparing fields, types, and values.';
-  const selectedCase = caseSelect.value;
-  replayTimer = setTimeout(() => {
-    const fixture = fixtures[selectedCase];
-    const matches = sameJson(fixture.reference, fixture.candidate);
-    result.classList.add(matches ? 'match' : 'mismatch');
-    resultSymbol.textContent = matches ? '✓' : '≠';
-    resultTitle.textContent = matches ? 'Match. The behavior holds.' : 'Mismatch. A small difference matters.';
-    resultDescription.textContent = fixture.explanation;
-    runButton.disabled = false;
-    runButton.textContent = 'Run again';
-  }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 380);
-});
-showFixture();
 
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.getElementById('navigation');
 function closeMenu() {
   navigation.classList.remove('open');
-  menuButton.setAttribute('aria-expanded', 'false');
-  menuButton.setAttribute('aria-label', 'Open menu');
+  menuButton.setAttribute('aria-expanded','false');
+  menuButton.setAttribute('aria-label','Open menu');
 }
 menuButton.addEventListener('click', () => {
   const open = menuButton.getAttribute('aria-expanded') !== 'true';
-  navigation.classList.toggle('open', open);
-  menuButton.setAttribute('aria-expanded', String(open));
-  menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  navigation.classList.toggle('open',open);
+  menuButton.setAttribute('aria-expanded',String(open));
+  menuButton.setAttribute('aria-label',open ? 'Close menu' : 'Open menu');
 });
-navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
-    closeMenu();
-    menuButton.focus();
-  }
+navigation.querySelectorAll('a').forEach(link => link.addEventListener('click',closeMenu));
+document.addEventListener('keydown',event => {
+  if(event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {closeMenu();menuButton.focus();}
 });
-document.addEventListener('click', event => {
-  if (!event.target.closest('.site-header')) closeMenu();
-});
-window.matchMedia('(min-width: 601px)').addEventListener('change', closeMenu);
+document.addEventListener('click',event => {if(!event.target.closest('.site-header'))closeMenu();});
+window.matchMedia('(min-width: 601px)').addEventListener('change',closeMenu);
 
-const email = 'shaun.feldman@mail.utoronto.ca';
-const copyButton = document.getElementById('copy-email');
-const copyStatus = document.getElementById('copy-status');
-copyButton.addEventListener('click', async () => {
-  copyStatus.textContent = '';
-  try {
-    if (!navigator.clipboard || !window.isSecureContext) throw new Error('Clipboard unavailable');
-    await navigator.clipboard.writeText(email);
-    copyStatus.textContent = 'Email copied.';
-  } catch {
-    copyStatus.textContent = 'Select the email to copy it, or click it to open your email app.';
-  }
-});
-document.getElementById('year').textContent = new Date().getFullYear();
-
-// Project lenses expose relevant work without changing the underlying content.
-const filterButtons = [...document.querySelectorAll('[data-filter]')];
-const projectCards = [...document.querySelectorAll('.project[data-focus]')];
-filterButtons.forEach(button => button.addEventListener('click', () => {
-  const focus = button.dataset.filter;
-  filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-  let visible = 0;
-  projectCards.forEach(card => {
-    const show = focus === 'all' || card.dataset.focus.split(' ').includes(focus);
-    card.hidden = !show;
-    if (show) visible++;
-  });
-  document.getElementById('project-filter-status').textContent = focus === 'all'
-    ? `Showing all ${visible} projects.`
-    : `Showing ${visible} ${button.textContent} project${visible === 1 ? '' : 's'}.`;
-}));
-
-// Tabs support pointer and standard Left/Right/Home/End keyboard navigation.
-const experimentTabs = [...document.querySelectorAll('[data-experiment]')];
-function activateExperiment(tab, moveFocus = false) {
-  experimentTabs.forEach(item => {
+const demoTabs = [...document.querySelectorAll('[data-demo]')];
+function activateDemo(tab, focus = false) {
+  demoTabs.forEach(item => {
     const selected = item === tab;
-    item.setAttribute('aria-selected', String(selected));
+    item.setAttribute('aria-selected',String(selected));
     item.tabIndex = selected ? 0 : -1;
     document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
   });
-  if (moveFocus) tab.focus();
+  if(focus)tab.focus();
 }
-experimentTabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => activateExperiment(tab));
-  tab.addEventListener('keydown', event => {
+demoTabs.forEach((tab,index) => {
+  tab.addEventListener('click',()=>activateDemo(tab));
+  tab.addEventListener('keydown',event => {
     let next;
-    if (event.key === 'ArrowRight') next = (index + 1) % experimentTabs.length;
-    if (event.key === 'ArrowLeft') next = (index - 1 + experimentTabs.length) % experimentTabs.length;
-    if (event.key === 'Home') next = 0;
-    if (event.key === 'End') next = experimentTabs.length - 1;
-    if (next !== undefined) { event.preventDefault(); activateExperiment(experimentTabs[next], true); }
+    if(event.key==='ArrowRight')next=(index+1)%demoTabs.length;
+    if(event.key==='ArrowLeft')next=(index-1+demoTabs.length)%demoTabs.length;
+    if(event.key==='Home')next=0;
+    if(event.key==='End')next=demoTabs.length-1;
+    if(next!==undefined){event.preventDefault();activateDemo(demoTabs[next],true);}
   });
 });
 
+// Unweighted breadth-first search: each orthogonal move has the same cost.
+function shortestPath(columns, rows, walls, start, end) {
+  if(walls.has(start)||walls.has(end))return {path:[],visited:[]};
+  const queue=[start],seen=new Set([start]),parents=new Map();
+  let head=0;
+  while(head<queue.length){
+    const current=queue[head++];
+    if(current===end)break;
+    const row=Math.floor(current/columns),column=current%columns;
+    for(const [dr,dc] of [[-1,0],[0,1],[1,0],[0,-1]]){
+      const nr=row+dr,nc=column+dc;
+      if(nr<0||nr>=rows||nc<0||nc>=columns)continue;
+      const next=nr*columns+nc;
+      if(seen.has(next)||walls.has(next))continue;
+      seen.add(next);parents.set(next,current);queue.push(next);
+    }
+  }
+  if(!seen.has(end))return {path:[],visited:[...seen]};
+  const path=[];
+  for(let current=end;current!==undefined;current=parents.get(current))path.push(current);
+  return {path:path.reverse(),visited:[...seen]};
+}
+const mazeColumns=8,mazeRows=6,mazeStart=16,mazeEnd=31;
+const mazeWalls=new Set([10,18,26,34,5,13,21,29,38]);
+const mazeGrid=document.getElementById('maze-grid');
+const mazeStatus=document.getElementById('maze-status');
+let mazePath=new Set(),mazeVisited=new Set();
+const mazeCells=[];
+function updateMaze(){
+  mazeCells.forEach((cell,index)=>{
+    const special=index===mazeStart?'start':index===mazeEnd?'end':null;
+    cell.className='maze-cell'+(mazeWalls.has(index)?' wall':'')+(mazeVisited.has(index)?' visited':'')+(mazePath.has(index)?' path':'')+(special?' '+special:'');
+    cell.textContent=index===mazeStart?'S':index===mazeEnd?'E':'';
+    const state=special?special:mazeWalls.has(index)?'wall':mazePath.has(index)?'route':'open';
+    cell.setAttribute('aria-label',`Row ${Math.floor(index/mazeColumns)+1}, column ${index%mazeColumns+1}: ${state}`);
+    if(!special)cell.setAttribute('aria-pressed',String(mazeWalls.has(index)));
+  });
+}
+for(let index=0;index<mazeColumns*mazeRows;index++){
+  const cell=document.createElement('button');cell.type='button';cell.tabIndex=index===mazeStart?0:-1;
+  cell.addEventListener('click',()=>{
+    mazeCells.forEach(item=>item.tabIndex=item===cell?0:-1);
+    if(index===mazeStart||index===mazeEnd)return;
+    if(mazeWalls.has(index))mazeWalls.delete(index);else mazeWalls.add(index);
+    mazePath.clear();mazeVisited.clear();updateMaze();mazeStatus.textContent='Grid changed. Find a new path.';
+  });
+  cell.addEventListener('keydown',event=>{
+    let row=Math.floor(index/mazeColumns),column=index%mazeColumns;
+    if(event.key==='ArrowUp')row=Math.max(0,row-1);
+    else if(event.key==='ArrowDown')row=Math.min(mazeRows-1,row+1);
+    else if(event.key==='ArrowLeft')column=Math.max(0,column-1);
+    else if(event.key==='ArrowRight')column=Math.min(mazeColumns-1,column+1);
+    else if(event.key==='Home')column=0;
+    else if(event.key==='End')column=mazeColumns-1;
+    else return;
+    event.preventDefault();const target=mazeCells[row*mazeColumns+column];
+    mazeCells.forEach(item=>item.tabIndex=item===target?0:-1);target.focus();
+  });
+  mazeGrid.appendChild(cell);mazeCells.push(cell);
+}
+updateMaze();
+document.getElementById('find-path').addEventListener('click',()=>{
+  const result=shortestPath(mazeColumns,mazeRows,mazeWalls,mazeStart,mazeEnd);
+  mazePath=new Set(result.path);mazeVisited=new Set(result.visited);updateMaze();
+  mazeStatus.textContent=result.path.length?`Shortest route found: ${result.path.length-1} moves.`:'No route available. Remove a wall and try again.';
+});
+document.getElementById('clear-walls').addEventListener('click',()=>{
+  mazeWalls.clear();mazePath.clear();mazeVisited.clear();updateMaze();mazeStatus.textContent='Walls cleared. Try a direct route, or build your own puzzle.';
+});
 function seededRandom(seed) {
   let state = seed >>> 0;
   return () => { state = (Math.imul(1664525, state) + 1013904223) >>> 0; return (state + 0.5) / 4294967296; };
@@ -233,48 +180,63 @@ document.getElementById('volatility').addEventListener('input', () => updateSimu
 document.getElementById('volatility').addEventListener('change', () => updateSimulation(true));
 updateSimulation();
 
-// Fixed synthetic labels and scores: only the decision threshold changes.
-function syntheticExamples() {
-  const random = seededRandom(2026);
-  return Array.from({length:100}, (_,index) => {
-    const positive = index < 35;
-    return {positive, score: Math.max(0.01, Math.min(0.99, (positive ? 0.37 : 0.05) + random() * 0.57))};
-  });
-}
-const classifierExamples = syntheticExamples();
-function classify(examples, threshold) {
-  const counts = {tp:0,fp:0,fn:0,tn:0};
-  examples.forEach(example => {
-    const flagged = example.score >= threshold;
-    counts[example.positive ? (flagged ? 'tp' : 'fn') : (flagged ? 'fp' : 'tn')]++;
-  });
-  return {...counts, precision:counts.tp+counts.fp ? counts.tp/(counts.tp+counts.fp) : null, recall:counts.tp+counts.fn ? counts.tp/(counts.tp+counts.fn) : null};
-}
-function updateClassifier(announce = false) {
-  const slider = document.getElementById('threshold');
-  const threshold = Number(slider.value);
-  const metrics = classify(classifierExamples, threshold);
-  document.getElementById('threshold-value').textContent = threshold.toFixed(2);
-  slider.setAttribute('aria-valuetext', `Flag scores at or above ${threshold.toFixed(2)}`);
-  [['true-positives','tp'],['false-positives','fp'],['false-negatives','fn'],['true-negatives','tn']].forEach(([id,key]) => document.getElementById(id).textContent = String(metrics[key]));
-  const percent = value => value === null ? 'N/A' : `${Math.round(value*100)}%`;
-  document.getElementById('precision-value').textContent = percent(metrics.precision);
-  document.getElementById('recall-value').textContent = percent(metrics.recall);
-  if (announce) document.getElementById('classifier-status').textContent = `Threshold ${threshold.toFixed(2)}. ${metrics.tp} true positives, ${metrics.fp} false positives, ${metrics.fn} false negatives, ${metrics.tn} true negatives. Precision ${percent(metrics.precision)}, recall ${percent(metrics.recall)}.`;
-}
-document.getElementById('threshold').addEventListener('input', () => updateClassifier());
-document.getElementById('threshold').addEventListener('change', () => updateClassifier(true));
-updateClassifier();
 
-// Deep links from the three experience highlights open the matching disclosure.
-function openLinkedExperience() {
-  const id = window.location.hash.slice(1);
-  if (!['aws-experience','rbc-experience','cibc-experience'].includes(id)) return;
-  document.getElementById(id).open = true;
+// The data demo fits a line to fixed synthetic observations.
+function fitLine(points){
+  const count=points.length;
+  const meanX=points.reduce((sum,p)=>sum+p.x,0)/count;
+  const meanY=points.reduce((sum,p)=>sum+p.y,0)/count;
+  const xx=points.reduce((sum,p)=>sum+(p.x-meanX)**2,0);
+  const xy=points.reduce((sum,p)=>sum+(p.x-meanX)*(p.y-meanY),0);
+  const slope=xx===0?0:xy/xx;
+  return {slope,intercept:meanY-slope*meanX};
 }
-document.querySelectorAll('a[href$="-experience"]').forEach(link => link.addEventListener('click', () => {
-  const target = document.getElementById(link.getAttribute('href').slice(1));
-  if (target) target.open = true;
-}));
-window.addEventListener('hashchange', openLinkedExperience);
-openLinkedExperience();
+const originalPoints=[{x:1,y:4.4},{x:2,y:7.8},{x:3,y:8.5},{x:4,y:11.7},{x:5,y:12.1},{x:6,y:15.9},{x:7,y:16.5},{x:8,y:20.1},{x:9,y:20.4},{x:10,y:23.5}];
+const outlierPoint={x:9,y:45};
+const originalFit=fitLine(originalPoints);
+let includeOutlier=false;
+function updateData(){
+  const points=includeOutlier?[...originalPoints,outlierPoint]:originalPoints;
+  const fit=fitLine(points),chart=document.getElementById('data-chart');
+  chart.querySelectorAll('[data-generated]').forEach(node=>node.remove());
+  const group=svgElement('g',{'data-generated':'true','aria-hidden':'true'});
+  const left=42,top=20,width=458,height=230,x=v=>left+v/11*width,y=v=>top+height-v/50*height;
+  for(let value=0;value<=50;value+=10){
+    group.appendChild(svgElement('line',{x1:left,x2:left+width,y1:y(value),y2:y(value),stroke:'#e1e8f6'}));
+    group.appendChild(svgElement('text',{x:left-8,y:y(value)+4,'text-anchor':'end',fill:'#65758e','font-size':12,'font-family':'sans-serif'},String(value)));
+  }
+  group.appendChild(svgElement('line',{x1:x(0),y1:y(fit.intercept),x2:x(11),y2:y(fit.intercept+fit.slope*11),stroke:'#2855ed','stroke-width':2.5}));
+  originalPoints.forEach(p=>group.appendChild(svgElement('circle',{cx:x(p.x),cy:y(p.y),r:5.5,fill:'#469f87',stroke:'white','stroke-width':1.5})));
+  if(includeOutlier){
+    group.appendChild(svgElement('circle',{cx:x(outlierPoint.x),cy:y(outlierPoint.y),r:7,fill:'#d77d43',stroke:'white','stroke-width':2}));
+    group.appendChild(svgElement('text',{x:x(outlierPoint.x)-12,y:y(outlierPoint.y)-13,'text-anchor':'end',fill:'#a75e33','font-size':13,'font-family':'sans-serif'},'outlier'));
+  }
+  group.appendChild(svgElement('text',{x:left,y:278,fill:'#65758e','font-size':12,'font-family':'sans-serif'},'Input'));
+  group.appendChild(svgElement('text',{x:left+width,y:278,'text-anchor':'end',fill:'#65758e','font-size':12,'font-family':'sans-serif'},'Synthetic observations'));
+  chart.appendChild(group);
+  document.getElementById('data-slope').textContent=`+${fit.slope.toFixed(2)}`;
+  const difference=Math.round((fit.slope/originalFit.slope-1)*100);
+  const summary=includeOutlier?`One point makes the trend look ${difference}% steeper.`:'The line follows the original points.';
+  document.getElementById('data-status').textContent=summary;
+  document.getElementById('data-chart-description').textContent=`${points.length} synthetic observations. Fitted rise ${fit.slope.toFixed(2)} per input step. ${summary}`;
+  const button=document.getElementById('toggle-outlier');
+  button.textContent=includeOutlier?'Remove outlier':'Add an outlier';button.setAttribute('aria-pressed',String(includeOutlier));
+}
+document.getElementById('toggle-outlier').addEventListener('click',()=>{includeOutlier=!includeOutlier;updateData();});
+updateData();
+
+const copyButton=document.getElementById('copy-email'),copyStatus=document.getElementById('copy-status');
+copyButton.addEventListener('click',async()=>{
+  copyStatus.textContent='';
+  try{
+    if(!navigator.clipboard||!window.isSecureContext)throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText('shaun.feldman@mail.utoronto.ca');copyStatus.textContent='Email copied.';
+  }catch{copyStatus.textContent='Select the email to copy it, or click it to open your email app.';}
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+function openLinkedDetails(){
+  const id=window.location.hash.slice(1);
+  if(!['aws-experience','rbc-experience','brookfield-experience','cibc-experience','skills'].includes(id))return;
+  document.getElementById(id).open=true;
+}
+window.addEventListener('hashchange',openLinkedDetails);openLinkedDetails();
