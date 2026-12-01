@@ -1,22 +1,27 @@
 # Shaun Feldman · Portfolio
 
-A responsive, dependency-free portfolio hosted on GitHub Pages.
+A responsive, dependency-free portfolio for software engineering, quantitative finance, and data/ML roles. Hosted on GitHub Pages.
 
 ## Preview
 
-From this directory, run `python3 -m http.server 4173`, then open `http://localhost:4173`.
-There is no install or build step. `index.html`, `styles.css`, `script.js`, and `favicon.svg` are the deployed site.
+Run `python3 -m http.server 4173` from this directory and open `http://localhost:4173`. There is no install or build step.
 
-## Content and design
+## Content
 
-- Light interface with blue accents, responsive project layouts, native experience disclosures, keyboard navigation, and reduced-motion support.
-- Career details updated using Shaun_Feldman_SWE_Resume.docx (December 1, 2026), with older roles retained from the previous portfolio. Project descriptions checked against their GitHub repositories. Performance figures describe the AWS internship; project illustrations are conceptual, not benchmark charts.
-- The Behavior Lab compares local JSON fixtures. Object key order is ignored; field presence, types, array order, and values are compared. The fixtures contain no AWS source code, traffic, or proprietary data. This demo is independent of the original differential-testing harness.
-- Contact uses a mailto link and clipboard button. No form submission or backend is claimed.
-- Existing `#projects`, `#skills`, and `#education` anchors remain supported.
+Career content is grounded in FeldmanShaun_Resume(20261201-203742).pdf, supplied December 1, 2026. Older UTMIST and DataAnnotation roles are retained from the previous portfolio. Project descriptions are checked against their GitHub source. There is no MIT/MITx education claim.
 
-## Updating
+The homepage gives equal prominence to software, quantitative finance, and data/ML. Project filters support overlapping areas. Experience highlights open the relevant native disclosure. Project artwork is conceptual, not a benchmark or result chart.
 
-Edit the semantic HTML for content and the CSS custom properties for the palette. The site works without JavaScript except for the replay demo, mobile menu toggle, and clipboard action; primary navigation remains accessible through the visible sections and links.
+## Interactive playground
 
-JavaScript syntax check: `node --check script.js`.
+- **Quant:** 24 seeded geometric Brownian motion paths, starting at 100, with zero expected drift, a one-year horizon, and 60 time steps. Annualized volatility is adjustable. Final-value sample percentiles use linear interpolation. The pseudo-random seed stays fixed at 42 so changing volatility compares the same shocks. These are synthetic paths, not investment forecasts; chart axes are labeled and expand when needed.
+- **Data & ML:** 100 fixed synthetic labeled cases with illustrative scores. The threshold changes the confusion matrix, precision, and recall. There are 35 positive and 65 negative labels. Undefined precision displays N/A. This does not train a model or use personal data.
+- **Software:** local JSON fixtures illustrate response-contract differences. Object key order is ignored; field presence, types, array order, and values are compared. No proprietary AWS code or traffic is included.
+
+## Accessibility and delivery
+
+Includes keyboard-operated experiment tabs, live summaries for controls, native range inputs and experience disclosures, semantic chart descriptions, reduced-motion support, and a no-JavaScript reading experience. Contact is a direct email link and clipboard control. No backend or contact form submission is claimed.
+
+Existing `#projects`, `#skills`, and `#education` anchors remain supported. Update the CSS/JavaScript query version in index.html whenever changing deployed assets.
+
+Syntax check: `node --check script.js`.
