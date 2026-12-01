@@ -18,3 +18,10 @@
 
 .anchor-alias{display:block;position:relative;top:-25px;visibility:hidden}
 @media(max-width:600px){html:not(.js-enabled) .site-header nav{display:flex;position:static;flex-direction:row;flex-wrap:wrap;border:0;box-shadow:none;padding:0;font-size:.75rem}html:not(.js-enabled) .site-header{height:auto;min-height:76px;flex-wrap:wrap;padding-block:16px}html:not(.js-enabled) .site-header nav>a{padding:4px 8px}html:not(.js-enabled) .site-header .nav-contact{margin:0}html:not(.js-enabled) .menu-toggle{display:none}}
+/* Keep supporting text readable on every breakpoint. */
+.eyebrow,.feature-body .eyebrow,.project-category,.company-strip>p{font-size:.75rem}
+.tags span,.experience-date,.evidence-header,.evidence-note,.panel-top,.code-label,#replay-form label,.hero-footnote,.toolbox-signature,.footer .mono{font-size:.75rem}
+.menu-toggle,.site-header nav,.project-link,.copy-button,.lab-link,select,.replay-controls .button{font-size:.875rem}
+.comparison-result strong{font-size:.875rem}.comparison-result p,.demo-note p{font-size:.8rem}
+.tool-group p,.project-body>p,.experience-description p{font-size:1rem}
+@media(max-width:600px){.visual-top{font-size:.65rem}.hero .eyebrow{font-size:.75rem}.experience-role{font-size:.875rem}.contact-socials{font-size:.875rem}.response-grid pre{font-size:.75rem}.footer p{font-size:.75rem}.replay-controls .button{min-height:46px}.menu-toggle{min-height:44px}.lab-link{max-width:145px}.hero-visual .lab-link{font-size:.75rem}}
