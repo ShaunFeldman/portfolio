@@ -1,25 +1,37 @@
 # Shaun Feldman · Portfolio
 
-A concise portfolio for software, quantitative finance, and data/ML audiences. Hosted on GitHub Pages, with no build step or dependencies.
+A concise portfolio for software, quantitative finance, and data/ML audiences. Static GitHub Pages hosting, no install or build step, no external model service.
 
-## Preview
+## Preview and validation
 
-Run `python3 -m http.server 4173` in this directory and open `http://localhost:4173`.
+Run `python3 -m http.server 4173` from this directory and open `http://localhost:4173`.
 
-## Structure
+Run `node --test tests/*.test.cjs` to validate protocol behavior, the neural network, and worker lifecycle. JavaScript syntax can be checked with `node --check <file.js>`.
 
-A short introduction, four experience summaries with expandable technical details, three selected projects, three visual demos, brief education information, and direct contact links. Project illustrations are conceptual. Career claims come from the supplied December 1, 2026 résumé and previously checked repositories. Functional role summaries expand to show the fuller role titles.
+## Interactive labs
 
-## Demos
+### Software: replicated log
 
-- **Software — pathfinder:** an editable 8×6 grid. Breadth-first search finds the shortest orthogonal route from S to E. The grid supports arrow-key navigation and Space to toggle walls. Start and end cannot become walls. Route length counts moves, not cells.
-- **Quant — simulation:** 24 deterministic geometric Brownian motion paths start at 100. Volatility varies from 0% to 60%; expected drift is zero over a one-year horizon with 60 steps. Seed 42 fixes the shocks. Sample percentiles use linear interpolation. Chart axes expand when needed. Synthetic illustration, not a market forecast.
-- **Data — outlier effect:** ordinary least squares fits a line to ten fixed synthetic points. A toggle adds or removes one outlier. The stated slope change is calculated from the two fits. No actual personal or financial data is used.
+Five independent state machines simulate Raft-style RequestVote and AppendEntries messages. Randomized election timers, term fencing, log matching, up-to-date voting rules, and current-term majority commitment drive the visualization. Animated packets correspond to actual queued messages. Stop individual nodes, stop the observed leader, partition the network 2–3, restore communication, or submit writes.
 
-## Accessibility
+Node logs survive a simulated stop. Delayed messages may arrive out of order, and unavailable links drop messages. A partition may temporarily display leaders from different terms; only a reachable majority can commit new writes. Restoring connectivity reconciles uncommitted tails. Leader no-op entries appear in replica logs but are excluded from the committed-write count. Commit timing is simulated, and p95 uses the latest 300 observed write latencies.
 
-Semantic headings, keyboard-operated tabs, native disclosures, one tab stop for the pathfinding grid, chart descriptions, live results, reduced-motion support, and readable content without JavaScript. Contact is a mailto link and clipboard action, with no simulated form submission.
+This is a fixed-membership, in-memory educational simulation. It does not implement disk persistence, snapshots, membership changes, or a production client retry protocol. The reference is Ongaro and Ousterhout's [Raft paper](https://raft.github.io/raft.pdf). Tests check committed-prefix safety, one leader per term, failures, partitions, recovery, and loss of quorum.
 
-The existing `#projects`, `#skills`, and `#education` anchors remain supported. Version asset URLs in index.html when CSS or JavaScript changes.
+### Data: live neural field
 
-Syntax check: `node --check script.js`.
+A 2–24–24–1 neural network has 697 trainable parameters, tanh hidden activations, a sigmoid output, binary cross-entropy, and minibatch Adam optimization. Model training and the 64×64 probability field run in a classic Web Worker. The boundary is a contour of the model's current predictions, not a canned animation.
+
+Moons, rings, and spirals each use 160 training and 80 held-out synthetic observations with a fixed seed. Accuracy is computed on held-out points. Clicking or drawing adds training points only; arrow keys and Enter provide a keyboard alternative. Dataset changes fence stale worker messages. Training pauses when the demo leaves view or the page is hidden. Automatic runs stop at 5,000 optimizer updates, and an explicit Continue action adds a bounded training budget.
+
+Synthetic results describe these demonstration datasets, not performance on real tasks. Gradient checks compare backpropagation to a finite difference; learning tests use held-out data. The worker tests cover pause cancellation, adding points, and reset generation fencing.
+
+### Quant: simulation
+
+The existing quant demo is unchanged: 24 seeded geometric Brownian motion paths, start 100, zero expected drift, one-year horizon, 60 steps, adjustable volatility, and final-value sample percentiles. This is an illustration, not a market forecast.
+
+## Content and accessibility
+
+Career and project content remains grounded in the supplied résumé and checked repositories. The short page structure, selected projects, education, and contact options are retained. The page includes keyboard tabs, native disclosures, semantic chart descriptions, reduced-motion support, live results, and direct email contact. Existing `#projects`, `#skills`, and `#education` anchors are retained.
+
+Version all changed asset URLs in index.html; also version the worker's importScripts dependency. No credentials are required.
